@@ -1,6 +1,6 @@
 # JLPT 日语语法库
 
-语法主页和详情页由 `jlpt-grammar-notes` 的 `grammar_N?.json` 生成。每条语法按源数据的键生成固定路径，例如 `N2_ageku` 对应 `n2/ageku/`。N0 是源资料的补充分组。
+语法主页和详情页由 `jlpt-grammar-notes` 的 `grammar_N1.json` 至 `grammar_N5.json` 生成。每条语法按源数据的键生成固定路径，例如 `N2_ageku` 对应 `n2/ageku/`。
 
 使用 Python 3.8 或更新版本重新生成并预览：
 

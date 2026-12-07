@@ -9,7 +9,6 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-LEVELS = {"N3": "JLPT N3", "N2": "JLPT N2", "N0": "补充语法（N0）"}
 SOCIAL = {
     "小红书": "https://www.xiaohongshu.com/user/profile/642b0b6f000000001400eda2",
     "B 站": "https://space.bilibili.com/481782510",
@@ -41,17 +40,17 @@ def inline(value, multiline=False):
 
 def load_notes(source):
     levels = {}
-    for path in sorted(source.rglob("grammar_N?.json")):
+    for path in sorted(source.rglob("grammar_N[1-5].json")):
         level = path.stem.split("_")[1]
         if level in levels:
             raise ValueError(f"Multiple source files for {level}")
         levels[level] = json.loads(path.read_text(encoding="utf-8"))
     if not levels:
-        raise ValueError(f"No grammar_N?.json files in {source}")
+        raise ValueError(f"No N1–N5 grammar files in {source}")
 
     entries = {}
     grouped = {}
-    for level in sorted(levels, key=lambda n: (n == "N0", -int(n[1:]))):
+    for level in sorted(levels, reverse=True):
         grouped[level] = []
         for item in levels[level]:
             key = item["key"]
@@ -64,7 +63,7 @@ def load_notes(source):
 
 
 def label(level):
-    return LEVELS.get(level, f"JLPT {level}")
+    return f"JLPT {level}"
 
 
 def name(item):
