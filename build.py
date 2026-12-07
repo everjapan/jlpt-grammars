@@ -14,7 +14,6 @@ SOCIAL = {
     "小红书": "https://www.xiaohongshu.com/user/profile/642b0b6f000000001400eda2",
     "B 站": "https://space.bilibili.com/481782510",
     "抖音": "https://www.douyin.com/user/MS4wLjABAAAA1ZxYZLzx2yD9HCxvA5fLQSmA_L2AntzHulU2RfMsDOM",
-    "微博": "https://weibo.com/u/7861984943",
     "知乎": "https://www.zhihu.com/column/everjapan",
 }
 RUBY = re.compile(r"\[([^\[\]\n]+)\]\(([^()\n]+)\)")
@@ -126,9 +125,15 @@ def home(grouped, base):
     <p>从语法接续到日中对照例句，一次查清一个句型。</p>
   </div>
   <section class="follow" aria-labelledby="follow-title">
-    <h2 id="follow-title">关注日系生活家</h2>
-    <p>想继续学日语？关注「日系生活家」，获取更多语法讲解、学习方法和日本文化内容。</p>
-    <div class="socials">{socials}</div>
+    <div>
+      <h2 id="follow-title">关注日系生活家</h2>
+      <p>想继续学日语？关注「日系生活家」，获取更多语法讲解、学习方法和日本文化内容。</p>
+      <div class="socials">{socials}</div>
+    </div>
+    <figure class="wechat-follow">
+      <img src="./assets/wechat-qr.png" width="144" height="144" alt="日系生活家微信公众号二维码">
+      <figcaption>微信扫码关注公众号</figcaption>
+    </figure>
   </section>
   <div class="catalog">
     <div class="filters" hidden>
